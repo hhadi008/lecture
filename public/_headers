@@ -11,3 +11,7 @@
 
 /manifest.webmanifest
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+# Polices (non versionnées) : 30 jours
+/fonts/*
+  Cache-Control: public, max-age=2592000
