@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>À petits mots — Lire, comprendre, s’exprimer</title>
+<style>
+:root{--ink:#233d39;--green:#356859;--pale:#edf3ea;--cream:#fbf9f3;--orange:#d98451;--muted:#66766e;--line:#dce3d9}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Segoe UI,Arial,sans-serif}button,select,textarea,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ce763d;outline-offset:4px}header{border-bottom:1px solid var(--line);background:#fffdf8}.header{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:23px 32px;gap:20px}.brand{font-family:Georgia,serif;font-size:27px;font-weight:bold;letter-spacing:-1px}.brand span{color:var(--orange)}.tagline{font:11px Segoe UI,sans-serif;letter-spacing:1.6px;text-transform:uppercase;margin-top:5px;color:var(--muted)}nav{display:flex;gap:8px}nav button{border:0;background:transparent;padding:12px 17px;border-radius:25px;color:var(--muted)}nav button.active{background:var(--pale);color:var(--green);font-weight:600}main{max-width:1200px;margin:auto;padding:36px 32px 70px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;color:var(--green)}h1{font-family:Georgia,serif;font-weight:400;font-size:48px;line-height:1.12;letter-spacing:-1.4px;margin:15px 0}h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:8px 0 16px}h3{margin:10px 0;font-size:19px}p{line-height:1.65}.muted{color:var(--muted)}.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:24px}.intro p{margin:0}.daily{border:1px solid var(--line);border-radius:15px;padding:18px 22px;min-width:200px;background:#fffdf8;font-size:14px}.daily strong{display:block;font-size:24px;margin-bottom:3px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px}.panel{border:1px solid var(--line);border-radius:20px;background:#fffdf9}.sidebar{padding:23px;height:fit-content}.sidebar label{display:block;font-size:13px;font-weight:600;margin:20px 0 9px}.sidebar select{width:100%;padding:10px;border:1px solid var(--line);background:white;border-radius:8px;color:var(--ink)}.stages{display:grid;gap:10px;margin-top:24px}.stage{border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);padding:13px;text-align:left;display:flex;gap:12px;align-items:center}.stage.active{background:var(--pale);border-color:#d4e1cd;color:var(--green)}.number{border:1px solid #bdcdbd;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex-shrink:0}.stage strong{display:block;font-size:14px}.stage small{font-size:11px}.tip{border-top:1px solid var(--line);padding-top:20px;margin-top:20px;font-size:13px;line-height:1.7}.reader{overflow:hidden}.story-head{padding:28px 34px 0}.chips{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.4px}.chip{padding:6px 10px;border-radius:20px;background:var(--pale);color:var(--green)}.story-head h2{font-size:34px;margin-top:15px}.scene{height:135px;position:relative;overflow:hidden;background:#e4eddf;margin-top:20px}.scene svg{display:block;width:100%;height:100%}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 34px;border-bottom:1px solid var(--line);background:#f8faf5}.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 16px;color:var(--ink);font-weight:600;font-size:14px}.primary{background:var(--green);color:white;border-color:var(--green)}.small{padding:7px 11px;font-size:12px}.toolbar .size{margin-left:auto;display:flex;align-items:center;gap:8px}.content{padding:25px 34px 30px}.story-text{font-family:Georgia,serif;font-size:22px;line-height:1.95;max-width:66ch}.story-text p{line-height:inherit;margin:0 0 18px}.word{font:inherit;line-height:inherit;color:var(--green);border:0;border-bottom:2px dotted #91a987;background:transparent;padding:0 2px}.definition{background:var(--pale);padding:16px 20px;border-radius:12px;margin-bottom:18px;line-height:1.6}.bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;gap:16px}.bottom small{color:var(--muted)}.question{border:1px solid var(--line);border-radius:13px;padding:20px;margin:16px 0}.question legend{font-weight:600;padding:0 5px;line-height:1.6}.option{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;cursor:pointer;line-height:1.5}.option:hover{background:var(--pale)}input[type=radio]{accent-color:var(--green);width:18px;height:18px}.feedback{font-size:14px;line-height:1.6;margin-top:10px;color:var(--green);background:var(--pale);border-radius:8px;padding:10px}.writing-label{display:block;font-weight:600;margin:20px 0 8px}textarea{width:100%;min-height:95px;border:1px solid #b9cbbb;border-radius:12px;background:white;padding:14px;line-height:1.7;color:var(--ink);resize:vertical}.save-note{font-size:12px;color:var(--muted);min-height:20px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.book{padding:28px}.book .cover{height:110px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:44px;margin-bottom:20px}.book p{font-size:14px;min-height:46px}.section-head{margin-bottom:30px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:25px 0}.stat{padding:24px}.stat strong{display:block;font-family:Georgia,serif;font-size:38px;color:var(--green);margin-bottom:5px}.record{padding:22px;margin:12px 0}.record p{white-space:pre-wrap}.empty{padding:35px}.notice{padding:12px 0;font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 25px}[hidden]{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}.sidebar h3,.tip{grid-column:1/-1}.sidebar label{margin-top:6px}.stages{grid-column:1/-1;grid-template-columns:repeat(3,1fr);margin-top:12px;gap:4px}.stage{padding:8px;gap:7px}.stage small{display:none}.tip{margin-top:8px;padding-top:12px}.intro h1{font-size:39px}}@media(max-width:600px){.header{padding:18px;flex-direction:column;gap:13px;align-items:flex-start}.brand{font-size:25px}nav{width:100%;justify-content:space-between}nav button{padding:10px}main{padding:26px 16px}.intro{display:block}.daily{margin-top:18px;min-width:0;padding:12px 18px}.daily strong{font-size:18px}.intro h1{font-size:36px}.story-head,.content{padding-left:22px;padding-right:22px}.toolbar{padding:15px 22px}.story-head h2{font-size:29px}.cards,.stats{grid-template-columns:1fr}.bottom{align-items:flex-start;flex-direction:column}.stage strong{font-size:12px}.number{width:23px;height:23px;font-size:12px}.sidebar{padding:16px}.story-text{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="header"><div><div class="brand">À petits mots<span>.</span></div><div class="tagline">Lire · Comprendre · S’exprimer</div></div><nav aria-label="Navigation principale"><button data-view="session" class="active">Ma séance</button><button data-view="library">Bibliothèque</button><button data-view="progress">Mes progrès</button></nav></div></header>
+<main><div id="app"></div></main><footer>Un petit pas à chaque lecture. Prends ton temps, tu peux recommencer.</footer>
+<script>
+'use strict';
+const stories=[
+  {
+    "id": "match",
+    "title": "Une place dans l’équipe",
+    "theme": "Football",
+    "level": 1,
+    "icon": "⚽",
+    "description": "Avant un match, Lina découvre une autre façon d’aider son équipe.",
+    "paragraphs": [
+      "Lina aime jouer au football. Aujourd’hui, son équipe prépare un match. Mais elle s’est fait mal au pied et doit rester sur le banc. Elle est déçue.",
+      "Pendant l’entraînement, elle observe ses amis. Elle remarque que personne ne passe le ballon à Adam, qui est souvent seul près du but.",
+      "À la pause, Lina explique ce qu’elle a vu. Son entraîneur l’écoute et propose un nouvel exercice. Cette fois, Adam reçoit le ballon et marque un but.",
+      "Les autres remercient Lina. Elle ne peut pas courir aujourd’hui, mais ses idées aident l’équipe. Elle se sent à nouveau utile."
+    ],
+    "words": {
+      "déçue": "Déçue : triste parce que quelque chose ne se passe pas comme on l’espérait.",
+      "observe": "Observer : regarder attentivement.",
+      "utile": "Utile : qui apporte une aide."
+    },
+    "questions": [
+      [
+        "Pourquoi Lina reste-t-elle sur le banc ?",
+        [
+          "Elle a mal au pied",
+          "Elle n’aime plus le football",
+          "Elle a oublié son ballon"
+        ],
+        0,
+        "Le premier paragraphe explique qu’elle s’est fait mal au pied."
+      ],
+      [
+        "Que remarque Lina ?",
+        [
+          "Le match est terminé",
+          "Adam est souvent seul près du but",
+          "Le ballon est perdu"
+        ],
+        1,
+        "Elle observe qu’Adam est libre, mais ne reçoit pas de passes."
+      ],
+      [
+        "Comment Lina aide-t-elle son équipe ?",
+        [
+          "En courant plus vite",
+          "En quittant le terrain",
+          "En partageant ce qu’elle a observé"
+        ],
+        2,
+        "Ses observations permettent à l’entraîneur de proposer un nouvel exercice."
+      ]
+    ],
+    "prompt": "Peut-on aider une équipe sans jouer sur le terrain ?",
+    "example": "Je pense qu’on peut aider une équipe sans jouer, parce qu’on peut observer le jeu et donner des idées."
+  },
+  {
+    "id": "sol-vivant",
+    "title": "Tout un monde sous nos pieds",
+    "theme": "SVT",
+    "level": 1,
+    "icon": "🌱",
+    "description": "Au jardin du collège, une poignée de terre révèle des êtres vivants.",
+    "paragraphs": [
+      "Au jardin du collège, Adam et Inès soulèvent doucement des feuilles mortes. Sous les feuilles, la terre est humide. Ils aperçoivent un ver de terre qui disparaît dans une galerie.",
+      "« Je pensais que la terre ne contenait que des cailloux », dit Adam. Leur professeur explique que le sol abrite de nombreux êtres vivants. Certains sont si petits qu’on ne peut pas les voir à l’œil nu.",
+      "Les vers de terre creusent des galeries et mélangent la terre. Ils participent aussi à la décomposition des débris végétaux. Avec d’autres êtres vivants du sol, ils contribuent à transformer la matière des feuilles mortes.",
+      "Inès propose de comparer deux petites zones : l’une couverte de feuilles, l’autre sans feuilles. Les élèves notent ce qu’ils observent, puis remettent délicatement le ver et les feuilles en place. Adam regarde maintenant le sol autrement."
+    ],
+    "words": {
+      "galerie": "Une galerie : un passage creusé dans la terre.",
+      "décomposition": "La décomposition : la transformation progressive de restes d’êtres vivants, comme les feuilles mortes.",
+      "débris": "Des débris végétaux : de petits restes de plantes.",
+      "observent": "Observer : regarder attentivement pour recueillir des informations."
+    },
+    "questions": [
+      [
+        "Où les élèves trouvent-ils le ver de terre ?",
+        [
+          "Dans une fleur",
+          "Sous des feuilles mortes",
+          "Au fond d’un verre"
+        ],
+        1,
+        "Le début du texte situe le ver dans la terre humide, sous les feuilles."
+      ],
+      [
+        "Quel rôle des vers de terre est cité dans le texte ?",
+        [
+          "Ils fabriquent des cailloux",
+          "Ils empêchent toute plante de pousser",
+          "Ils creusent des galeries et mélangent la terre"
+        ],
+        2,
+        "Le troisième paragraphe décrit les galeries et le mélange de la terre."
+      ],
+      [
+        "Que proposent les élèves pour poursuivre leur observation ?",
+        [
+          "Comparer deux petites zones",
+          "Enlever toute la terre du jardin",
+          "Emporter le ver chez eux"
+        ],
+        0,
+        "Inès propose une comparaison entre une zone couverte de feuilles et une autre sans feuilles."
+      ]
+    ],
+    "prompt": "Pourquoi peut-il être intéressant d’observer le sol avant de le nettoyer de toutes ses feuilles ?",
+    "example": "Je pense qu’il est utile d’observer le sol, parce que les feuilles peuvent abriter des êtres vivants. Par exemple, les élèves découvrent un ver sous les feuilles mortes."
+  },
+  {
+    "id": "chat",
+    "title": "Le visiteur du balcon",
+    "theme": "Animaux",
+    "level": 2,
+    "icon": "🐈",
+    "description": "Un chat apparaît chaque soir. Nour veut comprendre d’où il vient.",
+    "paragraphs": [
+      "Depuis trois jours, un chat gris s’installe sur le balcon de Nour. Il porte un collier bleu, mais aucune adresse n’y figure. Nour se demande s’il est perdu.",
+      "Elle voudrait le garder. Pourtant, elle imagine qu’une famille s’inquiète peut-être pour lui. Avec son père, elle prépare une affiche décrivant le chat, sans donner tous les détails de son collier.",
+      "Le lendemain, un voisin les appelle. Son chat, Plume, a disparu. Il décrit le collier bleu et la petite étoile qui y est accrochée. Nour reconnaît aussitôt ce détail.",
+      "Lorsque le voisin arrive, Plume court vers lui. Nour ressent un peu de tristesse, mais aussi du soulagement. Le voisin lui propose de venir voir Plume de temps en temps."
+    ],
+    "words": {
+      "figure": "Figurer : être présent ou écrit à un endroit.",
+      "décrivant": "Décrire : expliquer avec des mots comment est une personne, un animal ou un objet.",
+      "soulagement": "Soulagement : sentiment agréable quand une inquiétude disparaît."
+    },
+    "questions": [
+      [
+        "Quel indice laisse penser que le chat appartient à quelqu’un ?",
+        [
+          "Il est gris",
+          "Il vient le soir",
+          "Il porte un collier"
+        ],
+        2,
+        "Le collier suggère qu’une personne s’occupe de lui."
+      ],
+      [
+        "Pourquoi le détail de l’étoile est-il utile ?",
+        [
+          "Il aide à reconnaître le propriétaire",
+          "Il indique l’âge du chat",
+          "Il montre que le chat a faim"
+        ],
+        0,
+        "Le voisin connaît un détail que Nour n’a pas donné sur l’affiche."
+      ],
+      [
+        "Que ressent Nour à la fin ?",
+        [
+          "Uniquement de la colère",
+          "De la tristesse et du soulagement",
+          "De la peur"
+        ],
+        1,
+        "Elle est triste de le voir partir et soulagée qu’il retrouve son propriétaire."
+      ]
+    ],
+    "prompt": "Comprends-tu que Nour soit à la fois triste et soulagée ?",
+    "example": "Je pense que ses deux sentiments sont compréhensibles, parce qu’elle s’est attachée au chat et qu’elle est contente pour sa famille."
+  },
+  {
+    "id": "passe-decisive",
+    "title": "Le choix à la dernière minute",
+    "theme": "Football",
+    "level": 2,
+    "icon": "⚽",
+    "description": "Tirer ou faire une passe ? Amine doit décider vite, puis expliquer son choix.",
+    "paragraphs": [
+      "Il reste une minute à jouer et le score est de un partout. Amine reçoit le ballon près de la surface de réparation. Il rêve de marquer le but de la victoire. Devant lui, un défenseur se rapproche.",
+      "Sur sa droite, il aperçoit Youssef, son coéquipier, qui n’est pas marqué. Amine hésite : tenter un tir difficile ou faire une passe ? Il choisit de transmettre le ballon à Youssef. Celui-ci tire, mais le gardien repousse le ballon.",
+      "Le match se termine sur un résultat nul. Sur le chemin du retour, Amine est déçu. « Si j’avais tiré, j’aurais peut-être marqué », dit-il. Son entraîneur lui demande alors quels indices il avait au moment de décider.",
+      "Amine réfléchit : le défenseur lui fermait le passage et Youssef était libre. Il comprend qu’on peut expliquer un choix avec les informations disponibles, même si le résultat espéré n’arrive pas. Au prochain entraînement, il travaillera les passes et les tirs."
+    ],
+    "words": {
+      "coéquipier": "Un coéquipier : un joueur de la même équipe.",
+      "marqué": "Être marqué, au football : être surveillé de près par un adversaire.",
+      "indices": "Des indices : des éléments qui aident à comprendre une situation.",
+      "disponibles": "Disponibles : que l’on peut utiliser à ce moment-là."
+    },
+    "questions": [
+      [
+        "Pourquoi Amine hésite-t-il ?",
+        [
+          "Il a oublié les règles",
+          "Il doit choisir entre tirer et passer",
+          "Il ne voit pas le ballon"
+        ],
+        1,
+        "Il veut marquer, mais remarque aussi son coéquipier libre."
+      ],
+      [
+        "Quel indice soutient sa décision de faire une passe ?",
+        [
+          "Youssef n’est pas marqué",
+          "L’entraîneur siffle",
+          "Son équipe mène déjà"
+        ],
+        0,
+        "Amine voit Youssef libre alors qu’un défenseur se rapproche de lui."
+      ],
+      [
+        "Que peut-on conclure après le match ?",
+        [
+          "Toute passe est une erreur",
+          "Un tir d’Amine aurait forcément été un but",
+          "L’absence de but ne prouve pas que son choix était mauvais"
+        ],
+        2,
+        "On ne sait pas ce qu’aurait donné un tir d’Amine. On peut discuter de sa décision à partir des indices qu’il avait."
+      ]
+    ],
+    "prompt": "À ton avis, Amine avait-il de bonnes raisons de faire une passe ?",
+    "example": "Je pense qu’Amine avait de bonnes raisons de passer le ballon, parce que Youssef était libre. Par exemple, le texte précise qu’un défenseur se rapprochait d’Amine."
+  },
+  {
+    "id": "plantes-lumiere",
+    "title": "L’enquête des jeunes pousses",
+    "theme": "SVT",
+    "level": 2,
+    "icon": "🔎",
+    "description": "Deux groupes de plantes, une différence : apprendre à comparer avant de conclure.",
+    "paragraphs": [
+      "En SVT, Maya veut étudier le rôle de la lumière dans la croissance des jeunes plantes. Sa première idée est de mettre une plante près de la fenêtre et une autre dans un placard. Elle prévoit aussi de donner plus d’eau à celle de la fenêtre.",
+      "Son camarade Noé remarque un problème : si les plantes grandissent différemment, comment savoir si la différence vient de l’eau ou de la lumière ? Maya décide de modifier son protocole.",
+      "Les élèves choisissent plusieurs jeunes plantes de la même espèce, de taille proche. Ils forment deux groupes et gardent les mêmes pots, la même terre, la même température et la même quantité d’eau. Seule l’exposition à la lumière change. Chaque jour, ils notent la taille et la couleur des plantes.",
+      "Avant d’observer les résultats, Maya écrit son hypothèse : les plantes éclairées se développeront différemment. Elle sait qu’une hypothèse doit être comparée aux observations. L’expérience ne donnera peut-être pas le résultat attendu : il faudra décrire ce qui se passe, puis en discuter."
+    ],
+    "words": {
+      "protocole": "Un protocole : les étapes et les conditions prévues pour réaliser une expérience.",
+      "espèce": "Une espèce : un groupe d’êtres vivants partageant des caractéristiques communes.",
+      "exposition": "L’exposition à la lumière : la façon dont un être vivant reçoit de la lumière.",
+      "hypothèse": "Une hypothèse : une explication ou une réponse possible, que l’on cherche à vérifier."
+    },
+    "questions": [
+      [
+        "Quel problème contient la première idée de Maya ?",
+        [
+          "Elle utilise des plantes",
+          "L’eau et la lumière changent en même temps",
+          "Elle observe chaque jour"
+        ],
+        1,
+        "Si deux conditions changent, il devient difficile de savoir laquelle explique une différence observée."
+      ],
+      [
+        "Quelle condition varie dans le protocole modifié ?",
+        [
+          "L’espèce des plantes",
+          "La quantité d’eau",
+          "L’exposition à la lumière"
+        ],
+        2,
+        "Les élèves gardent les autres conditions identiques et font varier la lumière."
+      ],
+      [
+        "Le texte permet-il de connaître les résultats de l’expérience ?",
+        [
+          "Non, les élèves préparent encore l’expérience",
+          "Oui, toutes les plantes sont mortes",
+          "Oui, les plantes ont exactement la même taille"
+        ],
+        0,
+        "Le dernier paragraphe précise que Maya écrit son hypothèse avant d’observer les résultats."
+      ]
+    ],
+    "prompt": "Pourquoi est-il utile de ne faire varier qu’une condition dans cette expérience ?",
+    "example": "Je pense que cela aide à comprendre les résultats, parce qu’on peut mieux relier une différence à la condition étudiée. Par exemple, Maya garde la même quantité d’eau pour les deux groupes."
+  },
+  {
+    "id": "haie-vivante",
+    "title": "Un refuge au bord du terrain",
+    "theme": "Animaux",
+    "level": 1,
+    "icon": "🐦",
+    "description": "Près du terrain de football, une haie devient un lieu d’observation.",
+    "paragraphs": [
+      "À côté du terrain de football, une haie sépare le collège de la rue. Pendant une pause, Sami entend des cris dans les branches. Il s’approche et aperçoit un oiseau qui transporte une petite brindille.",
+      "Sami appelle Leïla. Ils voudraient écarter les branches pour mieux voir, mais décident de rester à distance. L’oiseau attend sur une branche, puis se glisse dans la haie quand les deux amis reculent.",
+      "Le lendemain, ils reviennent avec un carnet. Sans toucher aux branches, ils notent les passages des oiseaux. Ils observent aussi un papillon et des fourmis. La haie est un habitat pour plusieurs animaux : ils peuvent y trouver un abri ou de la nourriture.",
+      "Sami propose un petit panneau : « Observons sans déranger. » Avec leur professeur, les élèves cherchent un endroit où le poser sans bloquer le passage. Pour eux, le bord du terrain est devenu aussi intéressant que le match."
+    ],
+    "words": {
+      "haie": "Une haie : une rangée d’arbustes qui peut séparer deux espaces.",
+      "brindille": "Une brindille : une petite branche fine.",
+      "habitat": "Un habitat : le milieu où vit un être vivant.",
+      "abri": "Un abri : un endroit qui protège."
+    },
+    "questions": [
+      [
+        "Que transporte l’oiseau au début du récit ?",
+        [
+          "Un ballon",
+          "Une petite brindille",
+          "Un carnet"
+        ],
+        1,
+        "Sami aperçoit une brindille dans le bec de l’oiseau."
+      ],
+      [
+        "Comment les deux amis choisissent-ils d’observer ?",
+        [
+          "En écartant toutes les branches",
+          "En attrapant l’oiseau",
+          "En restant à distance"
+        ],
+        2,
+        "Ils reculent et observent sans toucher aux branches."
+      ],
+      [
+        "Quelle idée le récit illustre-t-il ?",
+        [
+          "Un petit espace peut accueillir plusieurs animaux",
+          "Les animaux vivent seulement dans les forêts",
+          "Une haie ne sert qu’à séparer deux lieux"
+        ],
+        0,
+        "Les élèves observent des oiseaux, un papillon et des fourmis dans ce petit espace."
+      ]
+    ],
+    "prompt": "À ton avis, pourquoi les élèves choisissent-ils le message « Observons sans déranger » ?",
+    "example": "Je pense qu’ils veulent protéger les animaux, parce qu’ils souhaitent les observer dans leur habitat. Par exemple, ils restent à distance au lieu d’écarter les branches."
+  }
+];
+const legacyStories=[{"id":"cle","title":"La clé du jardin","theme":"Aventure","level":1,"icon":"🗝️","description":"Une clé mystérieuse, une porte verte… et une belle surprise.","paragraphs":["En rentrant du collège, Sami trouve une petite clé près d’un banc. Un ruban vert est attaché à la clé. Il regarde autour de lui, mais personne ne semble la chercher.","Sami remarque une porte verte au bout de la rue. Il hésite, puis sonne chez la voisine. « J’ai trouvé cette clé. Est-elle à vous ? » demande-t-il.","Madame Rose sourit. « Oui ! Elle ouvre le jardin partagé. Je la cherchais depuis ce matin. » Elle invite Sami à découvrir les lieux. Derrière la porte poussent des tomates et des fleurs.","Sami est fier d’avoir aidé sa voisine. Samedi, il reviendra planter des graines avec elle. Une petite clé lui a ouvert une nouvelle aventure."],"words":{"hésite":"Hésiter : avoir du mal à choisir ou à se décider.","partagé":"Partagé : utilisé par plusieurs personnes.","fier":"Fier : content de ce que l’on a fait."},"questions":[["Où Sami trouve-t-il la clé ?",["Près d’un banc","Dans son cartable","Dans le jardin"],0,"La première phrase indique que la clé se trouve près d’un banc."],["Pourquoi Madame Rose sourit-elle ?",["Elle part en voyage","Sami lui rapporte sa clé","Elle a gagné une course"],1,"Elle cherchait cette clé depuis le matin. Sami l’a retrouvée."],["Que fera Sami samedi ?",["Il peindra la porte","Il achètera des tomates","Il plantera des graines"],2,"La fin du récit annonce qu’il reviendra planter des graines."]],"prompt":"À ton avis, Sami a-t-il bien fait de sonner chez la voisine ?","example":"Je pense que Sami a bien fait de sonner, parce qu’il pouvait retrouver la personne qui avait perdu la clé."},{"id":"pont","title":"Le défi du pont en papier","theme":"Sciences","level":2,"icon":"🌉","description":"Comment une simple feuille peut-elle supporter plusieurs pièces ?","paragraphs":["En classe, Yanis et Inès doivent construire un pont avec une seule feuille de papier. Le pont doit relier deux livres et supporter des pièces. Ils n’ont droit ni à la colle ni aux ciseaux.","Yanis pose la feuille à plat entre les livres. Dès qu’Inès ajoute une pièce, le papier se plie et la pièce tombe. Yanis veut abandonner, mais Inès propose de changer la forme de la feuille.","Ils plient le papier en accordéon, puis le placent de nouveau entre les livres. Cette fois, le pont supporte plusieurs pièces. Les plis rendent la feuille plus rigide.","Les deux élèves notent leurs essais. Ils comprennent qu’un résultat décevant peut donner une idée pour la suite. Leur premier pont s’est effondré, mais il les a aidés à réfléchir."],"words":{"accordéon":"En accordéon : avec des plis réguliers, dans un sens puis dans l’autre.","rigide":"Rigide : qui se plie difficilement.","essais":"Un essai : une tentative pour voir si une idée fonctionne."},"questions":[["Quel matériel est interdit ?",["Les livres","Le papier","La colle et les ciseaux"],2,"La consigne interdit la colle et les ciseaux."],["Pourquoi le deuxième pont est-il plus solide ?",["La feuille est pliée en accordéon","Ils ont ajouté de la colle","Ils utilisent moins de livres"],0,"Les plis rendent le papier plus rigide."],["Qu’apprennent les élèves ?",["Qu’il faut réussir du premier coup","Qu’un essai raté peut aider à progresser","Que le papier est toujours trop fragile"],1,"Ils utilisent leur premier résultat pour chercher une autre solution."]],"prompt":"Est-ce qu’un essai qui échoue peut être utile ?","example":"Je pense qu’un essai qui échoue peut être utile, parce qu’il nous montre ce que nous pouvons changer."}];
+let saved={};let storageOK=true;try{saved=JSON.parse(localStorage.getItem('petits-mots-v1')||'{}');if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={}}catch{storageOK=false;saved={}}
+for(const story of legacyStories){if(saved[story.id])stories.push(story)}
+let current=stories[0],view='session',step=0,fontSize=22,checked=false,filter='Tous',level='Tous',speaking=false;
+const app=document.getElementById('app');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function record(){if(!saved[current.id]||typeof saved[current.id]!=='object')saved[current.id]={};return saved[current.id]}
+function persist(){try{localStorage.setItem('petits-mots-v1',JSON.stringify(saved));return true}catch{storageOK=false;return false}}
+function stop(){if('speechSynthesis'in window)speechSynthesis.cancel();speaking=false;const b=document.getElementById('listen');if(b)b.textContent='▶ Écouter le texte'}
+function gardenArt(){return `<div class="scene" aria-hidden="true"><svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid slice"><rect width="800" height="150" fill="#e4eddf"/><circle cx="641" cy="32" r="33" fill="#f4d18d"/><path d="M0 103 Q140 40 300 106T800 85V150H0" fill="#c5d5b8"/><path d="M0 143Q240 70 450 129T800 115V150H0" fill="#a9bd9c"/><path d="M352 150V70a45 45 0 0 1 90 0v80" fill="#6d9579"/><path d="M362 150V72a35 35 0 0 1 70 0v78" fill="#47745c"/><path d="M397 40V149M380 48V150M414 48V150" stroke="#73987b" stroke-width="2"/><circle cx="421" cy="104" r="4" fill="#f4d18d"/><path d="M395 150Q520 110 567 150" fill="#e7d9b6"/><g fill="#628668"><ellipse cx="175" cy="94" rx="25" ry="42"/><ellipse cx="201" cy="106" rx="21" ry="30"/><ellipse cx="570" cy="93" rx="21" ry="37"/></g><g stroke="#8b9d75" stroke-width="3"><path d="M176 150V92M200 150V110M570 150V90"/></g><g fill="#d99168"><circle cx="239" cy="118" r="5"/><circle cx="253" cy="132" r="5"/><circle cx="546" cy="128" r="5"/></g></svg></div>`}
+function art(){
+if(current.id==='cle')return gardenArt();
+const scenes={
+Football:'<rect width="800" height="150" fill="#cbdcba"/><path d="M0 150L120 0M200 150L320 0M400 150L520 0M600 150L720 0" stroke="#bdd0ab" stroke-width="80"/><path d="M30 20H770V130H30Z M400 20V130" fill="none" stroke="#f7fbef" stroke-width="3"/><ellipse cx="400" cy="75" rx="57" ry="40" fill="none" stroke="#f7fbef" stroke-width="3"/><path d="M30 43H110V107H30M770 43H690V107H770" fill="none" stroke="#f7fbef" stroke-width="3"/><circle cx="455" cy="98" r="25" fill="#fffdf5" stroke="#344f45" stroke-width="2"/><path d="M455 84L466 92L462 106H448L444 92Z" fill="#344f45"/><path d="M435 82L443 85M477 89L468 93M468 118L462 108M435 113L446 105" stroke="#344f45" stroke-width="3"/>',
+SVT:'<rect width="800" height="150" fill="#e1edda"/><circle cx="650" cy="29" r="26" fill="#efd69f"/><path d="M0 114Q200 101 400 115T800 109V150H0" fill="#a88c6d"/><path d="M0 116Q200 103 400 117T800 111" fill="none" stroke="#8aa66b" stroke-width="9"/><path d="M390 113V55M390 87Q350 92 343 53Q380 49 390 87M390 70Q428 71 438 29Q397 31 390 70" fill="#668f60" stroke="#4d7b51" stroke-width="3"/><path d="M390 119L376 145M391 121L411 143M389 128L397 149" stroke="#e5d8bc" stroke-width="2"/><g fill="#7d9a68"><ellipse cx="185" cy="81" rx="17" ry="29"/><ellipse cx="570" cy="87" rx="13" ry="24"/></g><path d="M185 111V82M570 112V88" stroke="#4d7b51" stroke-width="3"/><path d="M220 136Q236 125 245 135T271 136" fill="none" stroke="#d7af8b" stroke-width="5"/>',
+Animaux:'<rect width="800" height="150" fill="#deead9"/><circle cx="657" cy="30" r="26" fill="#f1d39d"/><path d="M0 142Q200 93 400 136T800 111V150H0" fill="#b6cba5"/><g fill="#8eae7d"><ellipse cx="207" cy="102" rx="58" ry="52"/><ellipse cx="270" cy="114" rx="54" ry="50"/><ellipse cx="526" cy="109" rx="67" ry="47"/></g><path d="M389 150V46M389 88L429 64M389 110L355 84" stroke="#8c8262" stroke-width="8"/><path d="M429 64Q461 42 473 68Q454 86 429 64" fill="#5c855b"/><ellipse cx="432" cy="50" rx="19" ry="12" fill="#496955"/><circle cx="449" cy="41" r="10" fill="#496955"/><path d="M458 39L470 43L458 47" fill="#d99560"/><path d="M415 50L400 40L403 58Z" fill="#496955"/><circle cx="452" cy="39" r="2" fill="#fffdf5"/><path d="M435 61V67M442 60V65" stroke="#8c8262" stroke-width="2"/>'
+};
+return '<div class="scene" aria-hidden="true"><svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid slice">'+(scenes[current.theme]||scenes.SVT)+'</svg></div>';
+}
+function intro(title,subtitle){return `<div class="intro"><div><div class="eyebrow">Ton rendez-vous avec les mots</div><h1>${title}</h1><p class="muted">${subtitle}</p></div><div class="daily"><strong>À ton rythme</strong>Une séance de 10 à 15 minutes</div></div>`}
+function setView(v){stop();view=v;render()}
+function choose(id){stop();current=stories.find(s=>s.id===id)||stories[0];step=0;checked=false;view='session';render()}
+function go(n){stop();step=n;checked=false;render()}
+function render(){document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')});if(view==='library')renderLibrary();else if(view==='progress')renderProgress();else renderSession()}
+function renderSession(){let r=record();app.innerHTML=intro('Les grandes idées commencent<br>par de petits mots.','Football, animaux et SVT : lis, comprends et partage tes idées.')+`<div class="layout"><aside class="panel sidebar"><h3>Ma séance de lecture</h3><div><label for="story-select">Choisir une histoire</label><select id="story-select">${stories.map(s=>`<option value="${s.id}" ${s.id===current.id?'selected':''}>${s.title}</option>`).join('')}</select></div><div><label for="speed">Vitesse d’écoute</label><select id="speed"><option value="0.75">Douce</option><option value="0.9" selected>Tranquille</option><option value="1">Normale</option></select></div><div class="stages">${['Je lis','Je comprends','Je m’exprime'].map((t,i)=>`<button class="stage ${step===i?'active':''}" data-step="${i}" ${step===i?'aria-current="step"':''}><span class="number">${i+1}</span><span><strong>${t}</strong><small>${['Découvrir l’histoire','Trouver les indices','Partager mon avis'][i]}</small></span></button>`).join('')}</div><div class="tip"><strong>Le petit conseil</strong><br>${['Tu peux écouter le texte, puis relire une phrase à voix haute. Les mots soulignés ont une explication.','Tu peux retourner au texte autant de fois que tu veux. Cherche les indices, sans te presser.','Commence par dire ton idée à voix haute. Écris-la ensuite avec tes propres mots.'][step]}</div></aside><section class="panel reader" aria-label="Activité de lecture"><div class="story-head"><div class="chips"><span class="chip">${current.theme}</span><span class="chip">Palier ${current.level} · ${current.level===1?'Pour commencer':'Pour aller plus loin'}</span><span class="chip">Récit court</span></div><h2>${current.title}</h2></div>${step===0?art():''}<div id="activity"></div></section></div>`;
+document.getElementById('story-select').onchange=e=>choose(e.target.value);document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));if(step===0)renderReading();else if(step===1)renderQuiz();else renderWriting()}
+function renderReading(){const a=document.getElementById('activity');a.innerHTML=`<div class="toolbar"><button class="btn primary" id="listen">▶ Écouter le texte</button><button class="btn" id="stop">Arrêter</button><div class="size"><span style="font-size:12px">Taille</span><button class="btn small" id="smaller" aria-label="Réduire la taille du texte">A−</button><button class="btn small" id="larger" aria-label="Agrandir le texte">A+</button></div></div><div class="content"><div id="definition" class="definition" hidden role="status"></div><div class="story-text" id="story-text" style="font-size:${fontSize}px">${current.paragraphs.map(p=>'<p>'+p.split(/(\s+)/).map(w=>{let key=w.toLocaleLowerCase('fr').replace(/^[«“(]+|[.,!?;:»”)]+$/g,'');return current.words[key]?`<button class="word" data-word="${key}" aria-label="Définition de ${key}">${esc(w)}</button>`:esc(w)}).join('')+'</p>').join('')}</div><p id="audio-status" class="notice" role="status"></p><div class="bottom"><small>Une phrase à la fois, c’est déjà un pas.</small><button class="btn primary" id="next">J’ai lu, je continue →</button></div></div>`;
+document.getElementById('listen').onclick=()=>{if(speaking){stop();return}if(!('speechSynthesis'in window)){document.getElementById('audio-status').textContent='La lecture audio n’est pas disponible dans ce navigateur. Tu peux lire le texte avec un adulte.';return}stop();let u=new SpeechSynthesisUtterance(current.paragraphs.join('\n\n'));u.lang='fr-FR';u.rate=+document.getElementById('speed').value;const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('fr'));if(voice)u.voice=voice;u.onend=()=>stop();u.onerror=e=>{stop();if(e.error!=='canceled'&&e.error!=='interrupted')document.getElementById('audio-status').textContent='L’écoute n’a pas pu démarrer. Vérifie les voix françaises de ton navigateur.'};speaking=true;document.getElementById('listen').textContent='■ Arrêter l’écoute';speechSynthesis.speak(u)};
+document.getElementById('stop').onclick=stop;document.getElementById('smaller').onclick=()=>{fontSize=Math.max(18,fontSize-2);document.getElementById('story-text').style.fontSize=fontSize+'px'};document.getElementById('larger').onclick=()=>{fontSize=Math.min(34,fontSize+2);document.getElementById('story-text').style.fontSize=fontSize+'px'};document.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>{let d=document.getElementById('definition');d.hidden=false;d.textContent=current.words[b.dataset.word]});document.getElementById('next').onclick=()=>{record().read=true;persist();go(1)}}
+function renderQuiz(){let r=record();let answers=Array.isArray(r.answers)?r.answers:[];document.getElementById('activity').innerHTML=`<div class="content"><div class="eyebrow">Étape 2 · Comprendre</div><h2>À toi de trouver les indices</h2><p class="muted">Choisis une réponse par question. Tu peux relire le récit.</p><button class="btn small" id="back-read">← Relire le texte</button><form id="quiz">${current.questions.map((q,i)=>`<fieldset class="question"><legend>${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" ${answers[i]===j?'checked':''} required>${o}</label>`).join('')}<div id="feedback-${i}" hidden class="feedback"></div></fieldset>`).join('')}<div id="quiz-status" role="status"></div><div class="bottom"><button class="btn" type="submit">Vérifier mes réponses</button><button type="button" class="btn primary" id="write-next">Je donne mon avis →</button></div></form></div>`;
+document.getElementById('back-read').onclick=()=>go(0);document.getElementById('write-next').onclick=()=>go(2);document.getElementById('quiz').onchange=()=>{r.answers=current.questions.map((_,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);return v?+v.value:null});persist();document.querySelectorAll('[id^=feedback-]').forEach(d=>d.hidden=true);document.getElementById('quiz-status').textContent=''};document.getElementById('quiz').onsubmit=e=>{e.preventDefault();let score=0;current.questions.forEach((q,i)=>{let correct=r.answers?.[i]===q[2];if(correct)score++;let d=document.getElementById('feedback-'+i);d.hidden=false;d.textContent=(correct?'✓ Bien repéré ! ':'Un indice pour t’aider : ')+q[3]});r.quiz=true;r.score=score;persist();document.getElementById('quiz-status').innerHTML=`<p class="feedback">${score} réponse${score>1?'s':''} juste${score>1?'s':''} sur 3. ${score===3?'Tu as trouvé tous les indices !':'Relis les explications et essaie à nouveau si tu veux.'}</p>`}}
+function renderWriting(){let r=record(),w=Array.isArray(r.writing)?r.writing:['','',''];document.getElementById('activity').innerHTML=`<div class="content"><div class="eyebrow">Étape 3 · S’exprimer</div><h2>Ton idée compte.</h2><p>${current.prompt}</p><p class="muted">Il peut y avoir plusieurs avis. Aide-toi de ces trois débuts de phrase.</p>${['Je pense que…','Parce que…','Par exemple, dans l’histoire…'].map((s,i)=>`<label class="writing-label" for="w${i}">${s}</label><textarea id="w${i}" maxlength="2000" placeholder="${['Donne ton avis.','Explique pourquoi.','Trouve un détail du récit pour appuyer ton idée.'][i]}">${esc(w[i]||'')}</textarea>`).join('')}<p class="save-note" id="save-note" role="status">${storageOK?'Tes réponses restent dans ce navigateur.':'La sauvegarde n’est pas disponible dans ce navigateur.'}</p><details><summary>J’ai besoin d’un exemple</summary><p class="muted">${current.example}</p><p class="muted">À présent, essaie avec tes propres mots.</p></details><div id="writing-status" role="status"></div><div class="bottom" style="margin-top:22px"><button class="btn" id="back-quiz">← Les questions</button><button class="btn primary" id="finish">Terminer ma séance ✓</button></div></div>`;
+for(let i=0;i<3;i++)document.getElementById('w'+i).oninput=()=>{r.writing=[0,1,2].map(j=>document.getElementById('w'+j).value);document.getElementById('save-note').textContent=persist()?'Réponses enregistrées dans ce navigateur.':'Sauvegarde indisponible : garde cette page ouverte ou copie tes réponses.'};document.getElementById('back-quiz').onclick=()=>go(1);document.getElementById('finish').onclick=()=>{const values=[0,1,2].map(i=>document.getElementById('w'+i).value.trim());if(values.some(v=>!v)){document.getElementById('writing-status').innerHTML='<p class="feedback">Ajoute une idée dans chaque zone : ton avis, ta raison et un exemple. Quelques mots suffisent pour commencer.</p>';return}r.writing=values;r.finished=true;r.date=new Date().toLocaleDateString('fr-FR');persist();document.getElementById('writing-status').innerHTML='<p class="feedback">✓ Tu as formulé un avis, une raison et un exemple. Bravo pour cet effort ! Tu peux relire ta réponse avec un adulte. Cette activité ne corrige pas automatiquement le sens ou l’orthographe.</p><button class="btn" id="see-progress">Voir mes progrès →</button>';document.getElementById('see-progress').onclick=()=>setView('progress')}}
+function renderLibrary(){app.innerHTML=intro('Une histoire, une découverte.','Six lectures autour du football, des animaux et des SVT, avec deux paliers pour progresser.')+`<div class="toolbar" style="border-radius:15px;margin-bottom:24px"><label for="theme">Sujet</label><select class="btn" id="theme">${['Tous',...new Set(stories.map(s=>s.theme))].map(t=>`<option ${filter===t?'selected':''}>${t}</option>`).join('')}</select><label for="level">Palier</label><select class="btn" id="level">${['Tous','1','2'].map(t=>`<option value="${t}" ${level===t?'selected':''}>${t==='Tous'?'Tous':t}</option>`).join('')}</select></div><div class="cards">${stories.filter(s=>(filter==='Tous'||s.theme===filter)&&(level==='Tous'||s.level===+level)).map(s=>`<article class="panel book"><div class="cover" aria-hidden="true">${s.icon}</div><div class="chips"><span class="chip">${s.theme}</span><span class="chip">Palier ${s.level}</span>${saved[s.id]?.finished?'<span class="chip">✓ Séance terminée</span>':''}</div><h2>${s.title}</h2><p class="muted">${s.description}</p><button class="btn primary" data-story="${s.id}">Découvrir l’histoire →</button></article>`).join('')||'<p>Aucune histoire pour ce choix. Essaie un autre sujet ou palier.</p>'}</div>`;document.getElementById('theme').onchange=e=>{filter=e.target.value;renderLibrary()};document.getElementById('level').onchange=e=>{level=e.target.value;renderLibrary()};document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>choose(b.dataset.story))}
+function renderProgress(){let values=stories.map(s=>saved[s.id]||{});app.innerHTML=intro('Chaque petit pas compte.','Retrouve tes lectures et les idées que tu as écrites.')+`<div class="stats"><div class="panel stat"><strong>${values.filter(r=>r.read).length}</strong>récit(s) marqué(s) comme lu(s)</div><div class="panel stat"><strong>${values.filter(r=>r.quiz).length}</strong>quiz vérifié(s)</div><div class="panel stat"><strong>${values.filter(r=>r.finished).length}</strong>séance(s) terminée(s)</div></div><p class="notice">Les progrès sont enregistrés uniquement dans ce navigateur, sur cet appareil. ${storageOK?'':'La sauvegarde est actuellement indisponible.'}</p>${stories.filter(s=>saved[s.id]?.read||saved[s.id]?.quiz||saved[s.id]?.writing?.some(Boolean)).map(s=>{let r=saved[s.id];return `<article class="panel record"><div class="chips"><span class="chip">${r.finished?'✓ Terminée le '+esc(r.date||''):'En cours'}</span></div><h2>${s.title}</h2>${r.quiz?`<p>Dernier quiz : ${r.score}/3 réponses justes.</p>`:''}${r.writing?.some(Boolean)?`<details><summary>Relire mon avis</summary>${r.writing.map((t,i)=>`<p><strong>${['Je pense que…','Parce que…','Par exemple…'][i]}</strong><br>${esc(t||'')}</p>`).join('')}</details>`:''}<button style="margin-top:15px" class="btn" data-resume="${s.id}">Reprendre cette histoire</button></article>`}).join('')||'<div class="panel empty"><h2>Ta première histoire t’attend.</h2><p class="muted">Lis un récit, explore les questions, puis partage ton avis.</p><button class="btn primary" id="start">Commencer →</button></div>'}<div style="margin-top:30px"><button class="btn small" id="reset">Effacer mes progrès…</button><div id="reset-confirm" hidden class="notice">Effacer les réponses et les progrès sur cet appareil ? <button class="btn small" id="reset-yes">Oui, effacer</button> <button class="btn small" id="reset-no">Annuler</button></div></div>`;document.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>choose(b.dataset.resume));if(document.getElementById('start'))document.getElementById('start').onclick=()=>setView('session');document.getElementById('reset').onclick=()=>document.getElementById('reset-confirm').hidden=false;document.getElementById('reset-no').onclick=()=>document.getElementById('reset-confirm').hidden=true;document.getElementById('reset-yes').onclick=()=>{saved={};persist();renderProgress()}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setView(b.dataset.view));window.addEventListener('pagehide',stop);render();
+</script>
+</body></html>
