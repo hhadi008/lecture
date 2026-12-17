@@ -10,7 +10,9 @@ const CORE = [
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon-maskable-512.png'
+  './icons/icon-maskable-512.png',
+  './fonts/opendyslexic-400.woff2',
+  './fonts/opendyslexic-700.woff2'
 ];
 
 self.addEventListener('install', event => {
