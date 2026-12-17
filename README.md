@@ -11,6 +11,8 @@ Site : https://lecture.app-etude.workers.dev
 - `public/_headers` : en-têtes HTTP (le service worker est toujours revalidé).
 - `wrangler.json` : configuration du déploiement (`assets.directory = ./public`).
 
+La rubrique « Dictée » (`#/dictee/<histoire>/<phrase>`) lit 3 phrases par histoire (objet `DICTATIONS` dans `index.html`) et corrige mot par mot.
+
 Les progrès des élèves sont enregistrés uniquement dans leur navigateur (`localStorage`, clé `petits-mots-v1`).
 
 ## Déployer
