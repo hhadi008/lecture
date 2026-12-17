@@ -1,0 +1,13 @@
+# En-têtes HTTP (Cloudflare Workers Static Assets)
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Le service worker et le manifeste doivent toujours être revalidés,
+# sinon les mises à jour de l'application arrivent en retard.
+/sw.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: no-cache, max-age=0, must-revalidate
