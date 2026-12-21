@@ -16,7 +16,7 @@ La rubrique « Dictée » (`#/dictee/<histoire>/<phrase>`) lit 3 phrases par his
 
 ## Profils (lecteurs)
 
-À l'ouverture, l'application demande « Qui lit aujourd'hui ? ». Il y a pour l'instant 2 profils (`MAX_USERS` dans `index.html`), chacun avec un prénom, une image et un code secret facultatif à 4 chiffres (« Modifier le profil »). Le lecteur choisi reste actif jusqu'à la fermeture de l'onglet ou de l'application ; le bouton en haut à droite permet de changer de lecteur.
+Il y a un seul profil (`MAX_USERS` dans `index.html`), avec un prénom, une image et un code secret facultatif à 4 chiffres (« Modifier le profil »). Sans code, l'application s'ouvre directement ; avec un code, elle le demande au démarrage. Le bouton en haut à droite ouvre « Mon profil ». Si un appareil avait déjà deux profils, celui qui a le plus de progrès est gardé ; les données de l'autre restent dans le navigateur mais ne sont plus affichées.
 
 Tout reste dans le navigateur (`localStorage`) :
 - `petits-mots-users` : la liste des profils (le code est stocké sous forme d'empreinte SHA-256, ce n'est pas une vraie sécurité : il sert à éviter les erreurs de profil entre élèves) ;
