@@ -3,6 +3,9 @@
 // (et on met le cache à jour) ; hors ligne, on sert la copie enregistrée.
 // Changer CACHE seulement pour forcer le nettoyage des anciennes copies.
 const CACHE = 'petits-mots-v1';
+// Vidéos (gros fichiers) : cache à part, rempli par la page et conservé entre les versions.
+// Pour changer une vidéo, lui donner un nouveau nom de fichier.
+const MEDIA = 'petits-mots-media';
 const CORE = [
   './',
   './manifest.webmanifest',
@@ -22,7 +25,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('petits-mots-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('petits-mots-') && k !== CACHE && k !== MEDIA).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -31,6 +34,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/media/')) { event.respondWith(mediaResponse(request)); return; }
   // Toutes les pages (/, /index.html, ?…) correspondent à la même application.
   const key = request.mode === 'navigate' ? './' : request;
   event.respondWith((async () => {
@@ -49,3 +53,31 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+
+// Vidéos : cache d'abord (lecture hors connexion), avec gestion des requêtes « Range »
+// que les navigateurs envoient pour lire une vidéo (Safari les exige).
+async function mediaResponse(request) {
+  const cache = await caches.open(MEDIA);
+  const hit = await cache.match(request.url, { ignoreSearch: true });
+  if (!hit) return fetch(request);
+  const range = request.headers.get('range');
+  if (!range) return hit;
+  const blob = await hit.blob();
+  const size = blob.size;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  let start = 0, end = size - 1;
+  if (m && m[1] !== '') { start = +m[1]; if (m[2] !== '') end = Math.min(+m[2], size - 1); }
+  else if (m && m[2] !== '') { start = Math.max(0, size - +m[2]); }
+  if (!m || start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  }
+  return new Response(blob.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': hit.headers.get('Content-Type') || 'video/mp4',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
